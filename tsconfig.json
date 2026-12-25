@@ -1,0 +1,1 @@
+{"compilerOptions":{"allowJs":true,"checkJs":true,"strict":false,"noEmit":true,"skipLibCheck":true,"types":["node"],"target":"es2022"},"files":["main.js","preload.js","domain.js","osz.js"]}

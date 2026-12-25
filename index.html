@@ -1,0 +1,23 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>osu! Tap Recorder</title>
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; media-src blob:">
+<style>
+:root{--bg:#17121f;--panel:#ffffff0d;--line:#ffffff1c;--ink:#f4eefb;--mute:#a99dbb;--pink:#ff66ab;--cyan:#66d9ff;color-scheme:dark}
+*{box-sizing:border-box}body{margin:0;height:100vh;display:grid;grid-template-rows:auto 1fr auto;gap:10px;padding:12px;background:radial-gradient(circle at 50% 30%,#2b2040,var(--bg) 70%);color:var(--ink);font:14px "Segoe UI Variable","Segoe UI",sans-serif;overflow:hidden;user-select:none}
+header,footer{display:flex;gap:10px;align-items:center;flex-wrap:wrap;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:10px 14px}
+h1{font-size:16px;margin:0 auto 0 0;font-weight:700}
+button{background:var(--panel);border:1px solid var(--line);color:var(--ink);border-radius:20px;padding:7px 15px;font:inherit;cursor:pointer;transition:background .15s}
+button:hover{background:#ffffff24}button.main{background:var(--pink);border-color:var(--pink);color:#24081a;font-weight:700}
+:focus-visible{outline:2px solid var(--cyan);outline-offset:2px}
+main{min-height:0;position:relative}canvas{display:block;width:100%;height:100%;touch-action:none;cursor:crosshair}#timeline{height:44px;flex-basis:100%;cursor:pointer}
+#time{font-variant-numeric:tabular-nums;min-width:170px}input[type=range]{accent-color:var(--pink)}
+aside{position:absolute;right:0;top:0;bottom:0;width:250px;overflow:auto;background:#241b33ee;border:1px solid var(--line);border-radius:14px;padding:14px;transform:translateX(120%);visibility:hidden;transition:.2s}
+aside.open{transform:none;visibility:visible}label{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px;color:var(--mute)}
+aside input{width:130px;background:#0004;border:1px solid var(--line);border-radius:7px;color:var(--ink);padding:5px}
+#msg{color:var(--mute);flex:1;text-align:right}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style></head><body>
+<header><h1>osu! Tap Recorder</h1><button id="load" class="main">Open audio</button><button id="undo">Undo</button><button id="del">Delete selected</button><button id="clear">Clear all</button><button id="toggle">Map settings</button><button id="osu">Export .osu</button><button id="osz" class="main">Export .osz</button></header>
+<main><canvas id="field"></canvas><aside id="drawer"></aside></main>
+<footer><canvas id="timeline" aria-label="Timeline"></canvas><button id="play">Play</button><span id="time">0:00.000 / 0:00.000</span>
+<label style="margin:0">Speed <input id="rate" type="range" min="0.1" max="2" step="0.05" value="1"><b id="rateText">1.00x</b></label><span id="msg">Open an audio file to start.</span></footer>
+<script src="domain.js"></script><script src="app.js"></script></body></html>
